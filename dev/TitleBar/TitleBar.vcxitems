@@ -20,8 +20,8 @@
     <ClInclude Include="$(MSBuildThisFileDirectory)TitleBarAutomationPeer.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\GeneratedExperimental\TitleBar.properties.cpp" />
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\GeneratedExperimental\TitleBarTemplateSettings.properties.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\Generated\TitleBar.properties.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\Generated\TitleBarTemplateSettings.properties.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)TitleBar.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)TitleBarTemplateSettings.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)TitleBarAutomationPeer.cpp" />
@@ -40,5 +40,8 @@
   </ItemGroup>
   <ItemGroup>
     <Midl Include="$(MSBuildThisFileDirectory)TitleBar.idl" />
+  </ItemGroup>
+  <ItemGroup>
+    <PRIResource Include="$(MSBuildThisFileDirectory)Strings\en-us\Resources.resw" />
   </ItemGroup>
 </Project>

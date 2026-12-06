@@ -7,10 +7,16 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:controls="using:Microsoft.UI.Xaml.Controls"
+    controls:BackdropMaterial.ApplyToRootOrPageBackground="True"
     mc:Ignorable="d">
 
-    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
-        <StackPanel x:Name="panel" HorizontalAlignment="Center">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <controls:TitleBar Title="TestAppCX" />
+        <StackPanel x:Name="panel" Grid.Row="1" HorizontalAlignment="Center">
             <Button Content="Leak Test Page" Click="GoToLeakTestControlPage"/>
             <Button Content="MenuBar test page" Click="GoToMenuBarTestPage"/>
             <Button Content="CornerRadius test page" Click="GoToCornerRadiusTestPage"/>

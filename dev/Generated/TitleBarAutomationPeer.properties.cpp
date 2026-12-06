@@ -6,7 +6,7 @@
 #include "common.h"
 #include "TitleBarAutomationPeer.h"
 
-namespace winrt::Microsoft::Experimental::UI::Xaml::Controls
+namespace winrt::Microsoft::UI::Xaml::Controls
 {
     CppWinRTActivatableClassWithBasicFactory(TitleBarAutomationPeer)
 }

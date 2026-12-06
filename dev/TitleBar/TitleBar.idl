@@ -1,40 +1,52 @@
-﻿namespace MEU_XC_NAMESPACE
+﻿namespace MU_XC_NAMESPACE
 {
 
-[MUX_EXPERIMENTAL]
+[MUX_PUBLIC]
 [webhosthidden]
+[contentproperty("Content")]
+[MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
 unsealed runtimeclass TitleBar : Windows.UI.Xaml.Controls.Control
 {
     TitleBar();
 
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
     String Title{ get; set; };
+    String Subtitle{ get; set; };
 
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
     Microsoft.UI.Xaml.Controls.IconSource IconSource{ get; set; };
 
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    Windows.UI.Xaml.UIElement LeftHeader{ get; set; };
+    Windows.UI.Xaml.UIElement Content{ get; set; };
+    Windows.UI.Xaml.UIElement RightHeader{ get; set; };
+
+    [MUX_DEFAULT_VALUE("false")]
     Boolean IsBackButtonVisible{ get; set; };
 
-    Boolean IsBackEnabled{ get; set; };
+    [MUX_DEFAULT_VALUE("true")]
+    Boolean IsBackButtonEnabled{ get; set; };
 
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-    Object CustomContent{ get; set; };
+    [MUX_DEFAULT_VALUE("false")]
+    Boolean IsPaneToggleButtonVisible{ get; set; };
 
     TitleBarTemplateSettings TemplateSettings{ get; };
 
     event Windows.Foundation.TypedEventHandler<TitleBar, Object> BackRequested;
+    event Windows.Foundation.TypedEventHandler<TitleBar, Object> PaneToggleRequested;
 
     static Windows.UI.Xaml.DependencyProperty TitleProperty{ get; };
+    static Windows.UI.Xaml.DependencyProperty SubtitleProperty{ get; };
     static Windows.UI.Xaml.DependencyProperty IconSourceProperty{ get; };
+    static Windows.UI.Xaml.DependencyProperty LeftHeaderProperty{ get; };
+    static Windows.UI.Xaml.DependencyProperty ContentProperty{ get; };
+    static Windows.UI.Xaml.DependencyProperty RightHeaderProperty{ get; };
     static Windows.UI.Xaml.DependencyProperty IsBackButtonVisibleProperty{ get; };
-    static Windows.UI.Xaml.DependencyProperty IsBackEnabledProperty{ get; };
-    static Windows.UI.Xaml.DependencyProperty CustomContentProperty{ get; };
+    static Windows.UI.Xaml.DependencyProperty IsBackButtonEnabledProperty{ get; };
+    static Windows.UI.Xaml.DependencyProperty IsPaneToggleButtonVisibleProperty{ get; };
 
     static Windows.UI.Xaml.DependencyProperty TemplateSettingsProperty{ get; };
 }
 
-[MUX_EXPERIMENTAL]
+[MUX_PUBLIC]
 [webhosthidden]
 unsealed runtimeclass TitleBarTemplateSettings : Windows.UI.Xaml.DependencyObject
 {
@@ -42,22 +54,14 @@ unsealed runtimeclass TitleBarTemplateSettings : Windows.UI.Xaml.DependencyObjec
 
     Windows.UI.Xaml.Controls.IconElement IconElement;
 
-    [MUX_DEFAULT_VALUE("c_titleColumnGridLengthDefault")]
-    Windows.UI.Xaml.GridLength TitleColumnGridLength;
-
-    [MUX_DEFAULT_VALUE("c_customColumnGridLengthDefault")]
-    Windows.UI.Xaml.GridLength CustomColumnGridLength;
-
     static Windows.UI.Xaml.DependencyProperty IconElementProperty{ get; };
-    static Windows.UI.Xaml.DependencyProperty TitleColumnGridLengthProperty{ get; };
-    static Windows.UI.Xaml.DependencyProperty CustomColumnGridLengthProperty{ get; };
 }
 
-[MUX_EXPERIMENTAL]
+[MUX_PUBLIC]
 [webhosthidden]
 unsealed runtimeclass TitleBarAutomationPeer : Windows.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
 {
-    TitleBarAutomationPeer(MEU_XC_NAMESPACE.TitleBar owner);
+    TitleBarAutomationPeer(MU_XC_NAMESPACE.TitleBar owner);
 }
 
 }

@@ -46,6 +46,9 @@
     <Image Include="Assets\Wide310x150Logo.scale-200.png">
       <Filter>Assets</Filter>
     </Image>
+    <Image Include="Assets\winui-logo-64x64.png">
+      <Filter>Assets</Filter>
+    </Image>
   </ItemGroup>
   <ItemGroup>
     <AppxManifest Include="Package.appxmanifest" />
@@ -61,5 +64,6 @@
     <Page Include="CornerRadiusTestPage.xaml" />
     <Page Include="TreeViewTestPage.xaml" />
     <Page Include="BackdropMaterialTestPage.xaml" />
+    <Page Include="WebView2TestPage.xaml" />
   </ItemGroup>
 </Project>
