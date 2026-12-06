@@ -26,14 +26,6 @@ public:
 
     void OnPropertyChanged(winrt::DependencyPropertyChangedEventArgs const& args);
 
-    // Public API for manual drag region refresh
-    void RecomputeDragRegions();
-
-    // Static callback for IsDragRegion attached property changes
-    static void OnIsDragRegionPropertyChanged(
-        winrt::DependencyObject const& sender,
-        winrt::DependencyPropertyChangedEventArgs const& args);
-
 private:
     void GoToState(std::wstring_view const& stateName, bool useTransitions);
     void HandleTitleChange(const winrt::hstring& oldTitle, const winrt::hstring& newTitle);
